@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniHub - Multi-Audio Anime & Toons</title>
+    <!-- Tailwind CSS for modern layout styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="bg-gray-800 sticky top-0 z-40 border-b border-gray-700 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <a href="#" onclick="resetSearch()" class="text-3xl font-extrabold tracking-wider text-orange-500 hover:text-orange-400 transition">
+                ANI<span class="text-white">HUB</span>
+            </a>
+            <nav class="flex gap-6 text-xs sm:text-sm font-semibold uppercase tracking-wide">
+                <button onclick="filterCategory('all')" class="hover:text-orange-400 transition cursor-pointer">All</button>
+                <button onclick="filterCategory('Anime')" class="hover:text-orange-400 transition cursor-pointer">Anime</button>
+                <button onclick="filterCategory('Cartoon')" class="hover:text-orange-400 transition cursor-pointer">Cartoons</button>
+                <button onclick="filterCategory('Movie')" class="hover:text-orange-400 transition cursor-pointer">Movies</button>
+            </nav>
+            <div class="flex gap-4 items-center">
+                <a href="https://t.me" target="_blank" class="text-blue-400 hover:text-blue-300 text-xl"><i class="fab fa-telegram"></i></a>
+                <a href="https://youtube.com" target="_blank" class="text-red-500 hover:text-red-400 text-xl"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO & SEARCH BAR -->
+    <section class="bg-gradient-to-b from-gray-800 to-gray-950 py-12 px-4 text-center border-b border-gray-800">
+        <h1 class="text-3xl md:text-5xl font-bold mb-3 tracking-tight">Your Ultimate Toon & Anime Hub</h1>
+        <p class="text-gray-400 max-w-xl mx-auto mb-6 text-xs md:text-sm">Find your favorite childhood cartoons and anime in Hindi, Tamil, Telugu, and English multi-audio.</p>
+        
+        <div class="max-w-md mx-auto relative">
+            <input type="text" id="searchInput" oninput="searchCards()" placeholder="Search titles, languages, tags..." class="w-full bg-gray-800 text-white pl-4 pr-10 py-3 rounded-lg border border-gray-700 focus:outline-none focus:border-orange-500 transition shadow-inner">
+            <div class="absolute right-3 top-3.5 text-gray-400"><i class="fas fa-search"></i></div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CATALOG -->
+    <main class="container mx-auto px-4 py-10 flex-grow">
+        <div class="flex items-center justify-between mb-6">
+            <h2 id="catalogTitle" class="text-2xl font-bold border-l-4 border-orange-500 pl-3">Latest Uploads</h2>
+            <span class="text-[10px] bg-orange-500/20 text-orange-400 font-bold px-3 py-1 rounded-full border border-orange-500/30 tracking-wider uppercase">Updated Live</span>
+        </div>
+
+        <!-- Dynamic Grid via JavaScript -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6" id="contentGrid">
+            <!-- JS inserts layout items here -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 border-t border-gray-800 text-gray-500 text-xs py-6 text-center w-full">
+        <p class="mb-2">&copy; 2026 <span class="text-orange-500 font-bold">AniHub</span>. Built for toon lovers.</p>
+        <p class="max-w-xl mx-auto px-4 text-gray-600 leading-relaxed">Disclaimer: AniHub does not store any media files on its server. All components are embedded links provided by third-party storage networks.</p>
+    </footer>
+
+    <!-- DOWNLOAD / STREAM OPTIONS MODAL -->
+    <div id="downloadModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-md p-6 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition cursor-pointer text-lg"><i class="fas fa-times"></i></button>
+            <h3 id="modalTitle" class="text-xl font-bold text-orange-500 mb-1 pr-6"></h3>
+            <p id="modalCategory" class="text-xs text-gray-400 uppercase font-semibold tracking-wider mb-4"></p>
+            
+            <div class="border-t border-gray-700 pt-4 space-y-3">
+                <p class="text-sm font-medium text-gray-300">Select download option/audio:</p>
+                <div id="linksContainer" class="space-y-2">
+                    <!-- Links injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // Database simulation (Easily modify/add new entries here)
+        const mediaDatabase = [
+            {
+                id: 1,
+                title: "Naruto Shippuden (Season 01)",
+                category: "Anime",
+                tag: "Dual Audio",
+                languages: "Hindi / English",
+                image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400",
+                links: [
+                    { label: "Stream / Download [Hindi Dub]", url: "https://mega.nz/#example-hindi" },
+                    { label: "Stream / Download [English Dub]", url: "https://mega.nz/#example-eng" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Ben 10: Alien Force (Complete)",
+                category: "Cartoon",
+                tag: "Multi-Audio",
+                languages: "Hindi / Tamil / Telugu / Eng",
+                image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400",
+                links: [
+                    { label: "GDrive Multi-Audio Folder [720p]", url: "https://drive.google.com/#example" },
+                    { label: "Mega Cloud Sync [1080p Bluray]", url: "https://mega.nz/#example-ben10" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Dragon Ball Super: Broly",
+                category: "Movie",
+                tag: "Movie",
+                languages: "Hindi Dubbed",
+                image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400",
+                links: [
+                    { label: "Direct Fast Download [Hindi]", url: "https://doodstream.com/#example-dbs" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Pokémon: Indigo League",
+                category: "Anime",
+                tag: "Classic",
+                languages: "Hindi / English",
+                image: "https://images.unsplash.com/photo-1608889174637-3c44f6326f20?w=400",
+                links: [
+                    { label: "Episodes 1-52 [Hindi]", url: "https://terabox.com/#example-poke-hin" },
+                    { label: "Episodes 1-52 [English]", url: "https://terabox.com/#example-poke-eng" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Tom and Jerry Show",
+                category: "Cartoon",
+                tag: "Pure Nostalgia",
+                languages: "Multi-Audio",
+                image: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=400",
+                links: [
+                    { label: "Download Pack (All Audio Tracks)", url: "https://drive.google.com/#tom-jerry" }
+                ]
+            }
+        ];
+
+        let currentCategoryFilter = 'all';
+
+        // Display catalog data dynamically
+        function renderGrid(items) {
+            const grid = document.getElementById('contentGrid');
+            grid.innerHTML = '';
+
+            if(items.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">No records match your search query.</div>';
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-700 hover:scale-[1.03] transition duration-300 group flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="relative aspect-[3/4] bg-gray-700">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-black/80 text-[10px] text-orange-400 font-bold px-2 py-0.5 rounded border border-gray-700">${item.tag}</span>
+                    </div>
+                    <div class="p-3 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-xs md:text-sm line-clamp-2 group-hover:text-orange-400 transition">${item.title}</h3>
+                            <p class="text-gray-400 text-[11px] mt-1"><i class="fas fa-language text-gray-500 mr-1"></i>${item.languages}</p>
+                        </div>
+                        <button onclick="openModal(${item.id})" class="w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs py-2 mt-3 rounded transition cursor-pointer">Get Links</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Engine filter configurations
+        function searchCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = mediaDatabase.filter(item => {
+                const matchesSearch = item.title.toLowerCase().includes(query) || 
+                                      item.languages.toLowerCase().includes(query) || 
+                                      item.category.toLowerCase().includes(query);
+                const matchesCategory = currentCategoryFilter === 'all' || item.category === currentCategoryFilter;
+                return matchesSearch && matchesCategory;
+            });
+            renderGrid(filtered);
+        }
+
+        function filterCategory(cat) {
+            currentCategoryFilter = cat;
+            document.getElementById('catalogTitle').innerText = cat === 'all' ? 'Latest Uploads' : `${cat} Catalog`;
+            searchCards();
+        }
+
+        function resetSearch() {
+            document.getElementById('searchInput').value = '';
+            filterCategory('all');
+        }
+
+        // Modal Controls
+        function openModal(id) {
+            const item = mediaDatabase.find(x => x.id === id);
+            if(!item) return;
+
+            document.getElementById('modalTitle').innerText = item.title;
+            document.getElementById('modalCategory').innerText = `${item.category} • ${item.languages}`;
+            
+            const container = document.getElementById('linksContainer');
+            container.innerHTML = '';
+
+            item.links.forEach(link => {
+                const a = document.createElement('a');
+                a.href = link.url;
+                a.target = "_blank";
+                a.className = "flex justify-between items-center bg-gray-700 hover:bg-orange-500/20 hover:border-orange-500 text-white font-medium text-sm p-3 rounded-lg border border-gray-600 transition group";
+                a.innerHTML = `<span>${link.label}</span> <i class="fas fa-external-link-alt text-xs text-gray-400 group-hover:text-orange-500"></i>`;
+                container.appendChild(a);
+            });
+
+            document.getElementById('downloadModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('downloadModal').classList.add('hidden');
+        }
+
+        // Initial launch setup
+        window.onload = () => {
+            renderGrid(mediaDatabase);
+        };
+    </script>
+</body>
+</html>
